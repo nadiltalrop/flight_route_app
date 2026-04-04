@@ -21,7 +21,10 @@
         {{ form.direction }}
 
         <button type="submit">Search</button>
+        <button><a href="{% url 'airport_list' %}" class="back-link">Back</a></button>
     </form>
+
+    <br>
 
     {% if result %}
         <div class="result-box">

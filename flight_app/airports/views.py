@@ -54,7 +54,7 @@ def search_route(request):
         current = form.cleaned_data['airport']
         direction = form.cleaned_data['direction']
 
-        # check for circular route
+        
         visited = set()
 
         while current.id not in visited:
@@ -77,4 +77,18 @@ def search_route(request):
         'result': result
     })
 
+def longest_duration(request):
+    longest_route = AirportRoute.objects.order_by('-duration').first()
 
+    context = {
+        'route': longest_route
+    }
+    return render(request, 'search/longest.html', context=context)
+
+def shortest_duration(request):
+    shortest_route = AirportRoute.objects.order_by('duration').first()
+
+    context = {
+        'route': shortest_route
+    }
+    return render(request, 'search/shortest.html', context=context)

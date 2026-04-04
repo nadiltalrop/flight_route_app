@@ -17,4 +17,6 @@ urlpatterns = [
 
     # Search
     path('search/', views.search_route, name='search_route'),
+    path('longest-duration/', views.longest_duration, name='longest_duration'),
+    path('shortest-duration/', views.shortest_duration, name='shortest_duration'),
 ]
