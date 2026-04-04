@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Route</title>
+    <link rel="stylesheet" href="{% static 'css/search/style.css' %}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Find Last Reachable Airport</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Select Starting Airport:</label>
+        {{ form.airport }}
+
+        <label>Select Direction:</label>
+        {{ form.direction }}
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>Last Reachable Airport:</h3>
+            <p><strong>{{ result.name }}</strong></p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

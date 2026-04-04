@@ -9,8 +9,38 @@ class AirportForm(forms.ModelForm):
     class Meta:
         model = Airport
         fields = ['name', 'code']
+from django.core.exceptions import ValidationError
+from .models import AirportRoute
 
 class AirportRouteForm(forms.ModelForm):
     class Meta:
         model = AirportRoute
         fields = ['parent', 'child', 'position', 'duration']
+
+    def clean(self):
+        cleaned_data = super().clean()
+        parent = cleaned_data.get('parent')
+        child = cleaned_data.get('child')
+        position = cleaned_data.get('position')
+
+        # Prevent same airport
+        if parent == child:
+            raise ValidationError("Parent and child cannot be the same.")
+
+        # Prevent reverse loop (A → B and B → A)
+        if AirportRoute.objects.filter(parent=child, child=parent).exists():
+            raise ValidationError("This creates a circular route.")
+
+        # Prevent duplicate left/right
+        if AirportRoute.objects.filter(parent=parent, position=position).exists():
+            raise ValidationError(f"{position.capitalize()} position already exists for this airport.")
+
+        return cleaned_data
+    
+
+class RouteSearchForm(forms.Form):
+    airport = forms.ModelChoiceField(queryset=Airport.objects.all())
+    direction = forms.ChoiceField(choices=[
+        ('left', 'Left'),
+        ('right', 'Right')
+    ])

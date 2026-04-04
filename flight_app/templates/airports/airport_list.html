@@ -24,7 +24,7 @@
             <tbody>
                 {% for airport in airports %}
                 <tr>
-                    <td>{{ airport.id }}</td>
+                    <td>{{ forloop.counter }}</td>
                     <td>{{ airport.name }}</td>
                     <td>{{ airport.code }}</td>
                 </tr>

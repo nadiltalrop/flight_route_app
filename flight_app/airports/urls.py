@@ -13,5 +13,8 @@ urlpatterns = [
 
     # Airport Route URLs
     path('routes/', views.airport_route, name='airport_route'),
-    # path('add-route/', views.add_airport_route, name='add_airport_route'),
+    path('add-route/', views.add_airport_route, name='add_airport_route'),
+
+    # Search
+    path('search/', views.search_route, name='search_route'),
 ]

@@ -12,6 +12,8 @@
     <div class="header">
         <h2>Route List</h2>
         <div>
+            <a href="{% url 'search_route' %}" class="button">Search Route</a>
+            <a href="{% url 'add_airport_route' %}" class="button primary">Add Route</a>
             <a href="{% url 'airport_list' %}" class="button secondary">Airports</a>
         </div>
     </div>
@@ -30,8 +32,8 @@
             {% for route in routes %}
             <tr>
                 <td>{{ forloop.counter }}</td>
-                <td>{{ route.parent.name }}</td>
-                <td>{{ route.child.name }}</td>
+                <td>{{ route.parent.name }}-({{ route.parent.code }})</td>
+                <td>{{ route.child.name }}-({{ route.child.code }})</td>
                 <td>{{ route.position|title }}</td>
                 <td>{{ route.duration }}</td>
             </tr>

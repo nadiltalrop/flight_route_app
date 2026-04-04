@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Route</title>
+    <link rel="stylesheet" href="{% static 'css/route/add_route.css' %}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Add Route</h2>
+
+    <!-- Show errors -->
+    {% if form.errors %}
+        <div class="error-box">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Parent Airport:</label>
+        {{ form.parent }}
+
+        <label>Child Airport:</label>
+        {{ form.child }}
+
+        <label>Position:</label>
+        {{ form.position }}
+
+        <label>Duration (Hours):</label>
+        {{ form.duration }}
+
+        <button type="submit">Save Route</button>
+    </form>
+
+    <a href="{% url 'airport_route' %}" class="back-link">Back to Routes</a>
+
+</div>
+
+</body>
+</html>
