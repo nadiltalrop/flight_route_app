@@ -54,16 +54,17 @@ def search_route(request):
         current = form.cleaned_data['airport']
         direction = form.cleaned_data['direction']
 
-        
+        # Keep track of visited airports to prevent infinite loops
         visited = set()
 
+        # Traverse until no further node exists in the selected direction
         while current.id not in visited:
             visited.add(current.id)
 
-            route = AirportRoute.objects.filter(
+            route = AirportRoute.objects.select_related('child').filter(
                 parent=current,
                 position=direction
-            ).select_related('child').first()
+            ).first()
 
             if not route:
                 break

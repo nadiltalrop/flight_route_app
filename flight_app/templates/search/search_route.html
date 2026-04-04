@@ -21,7 +21,6 @@
         {{ form.direction }}
 
         <button type="submit">Search</button>
-        <button href="{% url 'airport_route' %}" type="button">Back</button>
     </form>
 
     <br>
@@ -36,6 +35,7 @@
     <div class="top-buttons">
         <a href="{% url 'longest_duration' %}" class="btn secondary">Longest</a>
         <a href="{% url 'shortest_duration' %}" class="btn danger">Shortest</a>
+        <a href="{% url 'airport_route' %}" class="btn primary">Back</a>
     </div>
 
 </div>

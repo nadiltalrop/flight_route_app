@@ -23,17 +23,27 @@ class AirportRouteForm(forms.ModelForm):
         child = cleaned_data.get('child')
         position = cleaned_data.get('position')
 
-        # Prevent same airport
-        if parent == child:
-            raise ValidationError("Parent and child cannot be the same.")
+        if parent and child:
 
-        # Prevent reverse loop (A → B and B → A)
-        if AirportRoute.objects.filter(parent=child, child=parent).exists():
-            raise ValidationError("This creates a circular route.")
+            # Prevent same airport
+            if parent == child:
+                raise ValidationError("Parent and child cannot be the same.")
 
-        # Prevent duplicate left/right
-        if AirportRoute.objects.filter(parent=parent, position=position).exists():
-            raise ValidationError(f"{position.capitalize()} position already exists for this airport.")
+            # Prevent reverse loop
+            if AirportRoute.objects.filter(
+                parent=child,
+                child=parent
+            ).exclude(pk=self.instance.pk).exists():
+                raise ValidationError("This creates a circular route.")
+
+            # Prevent duplicate left/right
+            if AirportRoute.objects.filter(
+                parent=parent,
+                position=position
+            ).exclude(pk=self.instance.pk).exists():
+                raise ValidationError(
+                    f"{position.capitalize()} position already exists for this airport."
+            )
 
         return cleaned_data
     

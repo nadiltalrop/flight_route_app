@@ -1,5 +1,4 @@
 # DJANGO IMPORTS
-from django.contrib import admin
 from django.urls import path
 
 # APPLICATION IMPORTS
@@ -17,6 +16,6 @@ urlpatterns = [
 
     # Search
     path('search/', views.search_route, name='search_route'),
-    path('longest-duration/', views.longest_duration, name='longest_duration'),
-    path('shortest-duration/', views.shortest_duration, name='shortest_duration'),
+    path('longest/', views.longest_duration, name='longest_duration'),
+    path('shortest/', views.shortest_duration, name='shortest_duration'),
 ]
