@@ -1,6 +1,9 @@
+# DJANGO IMPORTS
 from django.contrib import admin
 
+# APPLICATION IMPORTS
 from .models import Airport, AirportRoute
+
 
 # Register your models here.
 class AirportAdmin(admin.ModelAdmin):
