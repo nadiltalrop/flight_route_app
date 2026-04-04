@@ -6,29 +6,37 @@
     <link rel="stylesheet" href="{% static 'css/airport/style.css' %}">
 </head>
 <body>
+    <div class="container">
+        <!-- buttons -->
+        <div class="header">
+            <a href="{% url 'airport_route' %}" class="button">View Routes</a>
+            <a href="{% url 'add_airport' %}" class="button">Add Airport</a>
+        </div>
 
-<br><br>
+        <table>
+            <thead>
+                <tr>
+                    <th>SL No:</th>
+                    <th>Airport Name</th>
+                    <th>Airport Code</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for airport in airports %}
+                <tr>
+                    <td>{{ airport.id }}</td>
+                    <td>{{ airport.name }}</td>
+                    <td>{{ airport.code }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No airports found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+    </table>
 
-<table>
-    <thead>
-        <tr>
-            <th>Airport Name</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for airport in airports %}
-        <tr>
-            <td>{{ airport.id }}</td>
-            <td>{{ airport.name }}</td>
-            <td>{{ airport.code }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="2">No airports found</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+</div>
 
 </body>
 </html>

@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Route List</title>
+    <link rel="stylesheet" href="{% static 'css/route/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Route List</h2>
+        <div>
+            <a href="{% url 'airport_list' %}" class="button secondary">Airports</a>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SL No</th>
+                <th>Parent Airport</th>
+                <th>Child Airport</th>
+                <th>Position</th>
+                <th>Duration (Hours)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for route in routes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ route.parent.name }}</td>
+                <td>{{ route.child.name }}</td>
+                <td>{{ route.position|title }}</td>
+                <td>{{ route.duration }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No routes found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

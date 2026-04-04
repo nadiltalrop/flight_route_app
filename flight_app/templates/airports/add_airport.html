@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Airport</title>
+    <link rel="stylesheet" href="{% static 'css/airport/add_airport.css' %}">
+</head>
+<body>
+
+<h2>Add Airport</h2>
+
+<form method="post" class="form-container">
+    {% csrf_token %}
+    
+    <label>Airport Name:</label><br>
+    {{ form.name }}<br><br>
+    <label>Airport Code:</label><br>
+    {{ form.code }}<br><br>
+
+    <button type="submit">Save</button>
+    <a href="{% url 'airport_list' %}" class="back-link">Back to List</a>
+</form>
+
+<br>
+
+</body>
+</html>
