@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Longest Duration</title>
+    <link rel="stylesheet" href="{% static 'css/search/duration.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Longest Duration Route</h2>
+
+    {% if route %}
+        <table>
+            <tr>
+                <th>Parent</th>
+                <th>Child</th>
+                <th>Duration</th>
+            </tr>
+            <tr>
+                <td>{{ route.parent.name }}</td>
+                <td>{{ route.child.name }}</td>
+                <td>{{ route.duration }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <p>No routes available</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'search_route' %}" class="button">Back</a>
+
+</div>
+
+</body>
+</html>
